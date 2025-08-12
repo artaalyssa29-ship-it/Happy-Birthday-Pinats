@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🎉 Selamat Ulang Tahun 🎂</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+        animation: bgPulse 8s infinite alternate;
+    }
+
+    @keyframes bgPulse {
+        0% { background: radial-gradient(circle at top, #ffdde1, #ee9ca7); }
+        50% { background: radial-gradient(circle at bottom, #fad0c4, #ff9a9e); }
+        100% { background: radial-gradient(circle at top, #ffdde1, #ee9ca7); }
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 3em;
+        margin-top: 20px;
+        color: gold;
+        text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 30px gold;
+        animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 5px gold, 0 0 10px gold, 0 0 15px gold; }
+        to { text-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff4d6d, 0 0 40px gold; }
+    }
+
+    p {
+        text-align: center;
+        font-size: 1.5em;
+        color: white;
+        margin: 0 20px;
+        animation: floatText 4s ease-in-out infinite;
+    }
+
+    @keyframes floatText {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* Confetti styles */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Floating balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 60px;
+        height: 80px;
+        background: radial-gradient(circle, #ff4d6d, #d90429);
+        border-radius: 50% 50% 50% 50%;
+        animation: rise 10s ease-in infinite;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        width: 2px;
+        height: 20px;
+        background: black;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Buttons */
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .btn {
+        background: linear-gradient(45deg, #ff4d6d, #ff9a9e);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.2s;
+    }
+    .btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* Pop-up message */
+    .popup {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        font-size: 1.2em;
+        animation: fadeInOut 3s forwards;
+    }
+    @keyframes fadeInOut {
+        0% { opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="recipient">HAPPY BIRTHDAY MY LOVELY SISTER, Pinats! 🎂🎉</h1>
+<p id="message">Semoga harimu penuh kebahagiaan, cinta, dan kejutan manis! Tuhan Yesus Memberkati 🥳✨</p>
+
+<div class="btn-container">
+    <button class="btn" id="yesBtn">Mau Traktir Saya! 😍</button>
+    <button class="btn" id="laterBtn">Beliin Saya Gantungan Kunci! 😅</button>
+</div>
+
+<script>
+    const recipientName = "Pinats"; // Ganti nama
+    const message = "Semoga harimu penuh kebahagiaan, cinta, dan kejutan manis! Tuhan Yesus Memberkati 🥳✨"; // Ganti ucapan
+
+    document.getElementById("recipient").textContent = `Selamat Ulang Tahun, ${recipientName}! 🎂🎉`;
+    document.getElementById("message").textContent = message;
+
+    // Confetti generator
+    function createConfetti() {
+        const colors = ["#ff4d6d", "#ffd60a", "#06d6a0", "#118ab2", "#9b5de5"];
+        for (let i = 0; i < 100; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            document.body.appendChild(confetti);
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            confetti.style.opacity = Math.random();
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            setTimeout(() => { confetti.remove(); }, 5000);
+        }
+    }
+
+    // Balloons generator
+    function createBalloons() {
+        const colors = ["#ff4d6d", "#ffd60a", "#06d6a0", "#118ab2", "#9b5de5"];
+        for (let i = 0; i < 10; i++) {
+            let balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.background = `radial-gradient(circle, ${colors[Math.floor(Math.random()*colors.length)]}, #333)`;
+            balloon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+            document.body.appendChild(balloon);
+            setTimeout(() => { balloon.remove(); }, 12000);
+        }
+    }
+
+    // Pop-up message function
+    function showPopup(text) {
+        const popup = document.createElement("div");
+        popup.classList.add("popup");
+        popup.textContent = text;
+        document.body.appendChild(popup);
+        setTimeout(() => { popup.remove(); }, 3000);
+    }
+
+    // Button actions
+    document.getElementById("yesBtn").addEventListener("click", () => {
+        createConfetti();
+        showPopup("Yay! 😍 Ayo kita makan mie ayam!");
+    });
+
+    document.getElementById("laterBtn").addEventListener("click", () => {
+        showPopup("Yay! 😍 Ayo kita ke DIY!");
+    });
+
+    // Loop animations
+    setInterval(createConfetti, 1500);
+    setInterval(createBalloons, 3000);
+</script>
+
+</body>
+</html>
